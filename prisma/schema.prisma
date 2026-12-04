@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/prismaORM/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Admin {
+  id       String @id @default(uuid())
+  name     String
+  password String
+}
+
+model Users {
+  id         String      @id @default(uuid())
+  username   String
+  password   String
+  amount     Decimal?    @default(0.00) @db.Decimal(10, 2)
+  currency   String?
+  method     String?
+  userWallet UserWallet?
+  products   Products[]
+}
+
+model Products {
+  id        String   @id @default(uuid())
+  name      String
+  price     Decimal  @default(0.00) @db.Decimal(10, 2)
+  quantity  Int
+  createdAt DateTime @default(now())
+  user_id   String?
+  user      Users?   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model UserWallet {
+  balance Decimal @default(0.00) @db.Decimal(10, 2)
+  user_id String  @unique
+  user    Users   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
