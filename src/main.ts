@@ -1,5 +1,7 @@
+import { AppError } from './utils/errors/appError.ts';
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module.js';
+import { AppModule } from './app.module.ts';
+import * as express from "express";
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -7,7 +9,21 @@ async function bootstrap() {
 
   await app.listen(port);
   
-  console.log(`Server is running at ${await app.getUrl()}`)
+  console.log(`Server is running at ${await app.getUrl()}`);
+
+  app.use((erro: Error, request: express.Request, response: express.Response) => {
+
+    if(erro instanceof AppError) {
+        return response.status(erro.statusCode).json({ message: erro.message });
+    }
+
+    return response.status(500).json({
+        status: "error",
+        message: `Internal Server Error ${erro.message}`
+    });
+
+  });
+
 }
 
 await bootstrap();

@@ -1,10 +1,13 @@
+import { AdminController } from './modules/admin/controller/admin.controller.ts';
+import { AdminService } from './modules/admin/service/admin.service.ts';
+import { PrismaModule } from './prismaORM/prisma.module.ts';
+import { jwtService } from './utils/jwt/jwt.service.ts';
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [PrismaModule],
+  controllers: [AdminController],
+  providers: [AdminService, jwtService],
 })
+
 export class AppModule {}

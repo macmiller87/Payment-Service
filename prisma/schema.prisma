@@ -15,11 +15,8 @@ model Admin {
 
 model Users {
   id         String      @id @default(uuid())
-  username   String
+  username   String      @unique
   password   String
-  amount     Decimal?    @default(0.00) @db.Decimal(10, 2)
-  currency   String?
-  method     String?
   userWallet UserWallet?
   products   Products[]
 }
@@ -35,7 +32,8 @@ model Products {
 }
 
 model UserWallet {
-  balance Decimal @default(0.00) @db.Decimal(10, 2)
-  user_id String  @unique
-  user    Users   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user_id  String  @unique
+  user     Users   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  balance  Decimal @default(0.00) @db.Decimal(10, 2)
+  currency String
 }
