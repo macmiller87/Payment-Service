@@ -1,13 +1,23 @@
 import { CanActivate, ExecutionContext, Injectable, UnauthorizedException,  } from "@nestjs/common";
+import { AUDIENCE_KEY } from "./audience.decorator.ts";
 import { jwtService } from "../jwt/jwt.service.ts";
+import { Reflector } from "@nestjs/core";
 import type { Request } from "express";
 
 @Injectable()
 export class AuthGuard implements CanActivate {
 
-    constructor(private readonly jwtService: jwtService) {}
+    constructor(
+        private readonly jwtService: jwtService,
+        private reflector: Reflector,
+    ) {}
     
     async canActivate(context: ExecutionContext): Promise<boolean> {
+
+        const requiredAudiences = this.reflector.getAllAndOverride<string[]>(
+            AUDIENCE_KEY,
+            [context.getHandler(), context.getClass()],
+        );
         
         const request = context.switchToHttp().getRequest();
 
@@ -17,7 +27,7 @@ export class AuthGuard implements CanActivate {
             throw new UnauthorizedException("Token not provided !");
         }
 
-        const payload = await this.jwtService.verify(token);
+        const payload = await this.jwtService.verify(token, requiredAudiences);
 
         if(payload) {
             request['user'] = payload;

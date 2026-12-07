@@ -14,11 +14,12 @@ model Admin {
 }
 
 model Users {
-  id         String      @id @default(uuid())
-  username   String      @unique
-  password   String
-  userWallet UserWallet?
-  products   Products[]
+  id                               String                                 @id @default(uuid())
+  username                         String                                 @unique
+  password                         String
+  userWallet                       UserWallet?
+  products                         Products[]
+  productPurchasedByPaymentGateway Product_Purchased_By_Payment_Gateway[]
 }
 
 model Products {
@@ -36,4 +37,19 @@ model UserWallet {
   user     Users   @relation(fields: [user_id], references: [id], onDelete: Cascade)
   balance  Decimal @default(0.00) @db.Decimal(10, 2)
   currency String
+}
+
+model Product_Purchased_By_Payment_Gateway {
+  id                 String  @id @default(uuid())
+  produc_id          String
+  user_id            String
+  gateway_id         String
+  status             String
+  amount             Decimal @default(0.00) @db.Decimal(10, 2)
+  amountReceived     Decimal @default(0.00) @db.Decimal(10, 2)
+  currency           String
+  paymentMethodTypes String
+  latestCharge       String
+  created            Int
+  user               Users   @relation(references: [id], fields: [user_id], onDelete: Cascade)
 }

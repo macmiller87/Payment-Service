@@ -1,0 +1,4 @@
+import { SetMetadata } from '@nestjs/common';
+
+export const AUDIENCE_KEY = 'audience';
+export const Audience = (...audiences: string[]) => SetMetadata(AUDIENCE_KEY, audiences);
