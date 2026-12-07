@@ -1,0 +1,91 @@
+openapi: 3.0.3
+info:
+  title: Stripe Pix Single-Call Mock API
+  version: 1.0.0
+paths:
+  /v1/payment_intents:
+    post:
+      summary: Create and approve a PaymentIntent with Pix in a single call
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required:
+                - amount
+                - currency
+              properties:
+                amount:
+                  type: integer
+                  minimum: 50
+                  description: Amount in cents (e.g., 15050 = R$ 150.50)
+                  example: 15050
+                currency:
+                  type: string
+                  enum: [brl]
+                  example: "brl"
+                payment_method_types[]:
+                  type: string
+                  enum: [pix]
+                  example: "pix"
+                confirm:
+                  type: boolean
+                  example: true
+                payment_method_data[type]:
+                  type: string
+                  enum: [pix]
+                  example: "pix"
+                payment_method_data[billing_details][email]:
+                  type: string
+                  format: email
+                  example: "customer@email.com"
+                payment_method_data[billing_details][name]:
+                  type: string
+                  example: "John Doe"
+      responses:
+        '200':
+          description: PaymentIntent approved immediately
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    example: "pi_3MtwBwLkdIwHu7ix28a3tqPa"
+                  object:
+                    type: string
+                    example: "payment_intent"
+                  amount:
+                    type: integer
+                    example: 15050
+                  amount_received:
+                    type: integer
+                    example: 15050
+                  currency:
+                    type: string
+                    example: "brl"
+                  status:
+                    type: string
+                    example: "succeeded"
+                  payment_method_types:
+                    type: array
+                    items:
+                      type: string
+                    example: ["pix"]
+                  latest_charge:
+                    type: string
+                    example: "ch_3MtwBwLkdIwHu7ix01234567"
+                  created:
+                    type: integer
+                    example: 1796510000
+        '400':
+          description: Invalid request parameters
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

@@ -42,6 +42,32 @@ export class AdminModel implements IAdminModel {
         });
     }
 
+    async updateUserId(product_id: string, user_id: string): Promise<Product | null> {
+        const update = await this.prismaService.products.update({
+            where: {
+                id: product_id
+            },
+            data: {
+                user_id: user_id
+            }
+        });
+
+        if(update) {
+
+            return new Product({
+                id: update.id,
+                name: update.name,
+                price: Number(update.price),
+                quantity: update.quantity,
+                createdAt: update.createdAt,
+                user_id: String(update.user_id)
+            });
+
+        }
+
+        return update;
+    }
+
     async findAdminByName(name: string): Promise<Admin | null> {
         const find = await this.prismaService.admin.findFirst({
             where: {
@@ -56,6 +82,29 @@ export class AdminModel implements IAdminModel {
                 name: find.name,
                 password: find.password
             })
+
+        }
+
+        return find;
+    }
+
+    async findProductById(product_id: string): Promise<Product | null> {
+        const find = await this.prismaService.products.findFirst({
+            where: {
+                id: product_id
+            }
+        });
+
+        if(find) {
+
+            return new Product({
+                id: find.id,
+                name: find.name,
+                price: Number(find.price),
+                quantity: find.quantity,
+                createdAt: find.createdAt,
+                user_id: String(find.user_id)
+            });
 
         }
 

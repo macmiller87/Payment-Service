@@ -1,3 +1,5 @@
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
+
 export interface IProductDTO {
     id?: string;
     name: string;
@@ -28,6 +30,7 @@ export class Product implements IProductDTO {
         this.#id = id;
     }
 
+    @ApiPropertyOptional()
     public get id(): string | undefined {
         return this.#id;
     }
@@ -36,6 +39,7 @@ export class Product implements IProductDTO {
         this.#name = name;
     }
 
+    @ApiProperty()
     public get name(): string {
         return this.#name;
     }
@@ -44,6 +48,7 @@ export class Product implements IProductDTO {
         this.#price = price;
     }
 
+    @ApiProperty()
     public get price(): number {
         return this.#price;
     }
@@ -52,6 +57,7 @@ export class Product implements IProductDTO {
         this.#quantity = quantity;
     }
 
+    @ApiProperty()
     public get quantity(): number {
         return this.#quantity;
     }
@@ -60,6 +66,7 @@ export class Product implements IProductDTO {
         this.#createdAt = createdAt;
     }
 
+    @ApiPropertyOptional()
     public get createdAt(): Date | undefined {
         return this.#createdAt;
     }
@@ -68,6 +75,7 @@ export class Product implements IProductDTO {
         this.#user_id = user_id;
     }
 
+    @ApiPropertyOptional()
     public get user_id(): string | undefined {
         return this.#user_id;
     }

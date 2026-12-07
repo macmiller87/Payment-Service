@@ -17,6 +17,17 @@ services:
       retries: 5  
     networks:
       - prisma-network
+      
+  payment-gateway-mock:
+    image: stoplight/prism:latest
+    container_name: payment-gateway-mock
+    volumes:
+      - ./src/utils/mockPaymentGateway/pix-gateway.yml:/tmp/pix-gateway.yml:ro
+    command: mock -h 0.0.0.0 --multiprocess=false /tmp/pix-gateway.yml
+    ports:
+      - "4010:4010"
+    networks:
+      - prisma-network
 
 networks:
   prisma-network:
