@@ -1,5 +1,5 @@
 import { Audience } from "../../../utils/authGuard/audience.decorator.ts";
-import { Controller, Get, Post, Query, UseGuards } from "@nestjs/common";
+import { Controller, Get, Post, Param, UseGuards } from "@nestjs/common";
 import { ApiCreatedResponse, ApiExtraModels } from "@nestjs/swagger";
 import { BuyProductService } from "../service/buyProduct.service.ts";
 import { AuthGuard } from "../../../utils/authGuard/auth.guard.ts";
@@ -39,7 +39,7 @@ export class BuyProductController {
     @ApiCreatedResponse({
         type: BuyProduc
     })
-    async getPayment(@Query("payment_id") payment_id: string) {
+    async getPayment(@Param("payment_id") payment_id: string) {
         const { id, product_id, user_id, gateway_id, status, amount, amountReceived, currency, paymentMethodTypes, latestCharge, created } =  await this.buyProductService.findProductPurchased(payment_id);
 
         return {

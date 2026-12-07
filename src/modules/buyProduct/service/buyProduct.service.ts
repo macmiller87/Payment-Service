@@ -30,7 +30,7 @@ export class BuyProductService {
             throw new AppError("User not found !", 404);
         }
 
-        const checkUserBalance = Number(findUserById.balance) > findProductById.price ? true : false;
+        const checkUserBalance = Number(findUserById.balance) >= findProductById.price ? true : false;
 
         if(checkUserBalance === true) {
             const makeBuyByPaymentGateway = await this.paymentGateway.makePaymentByGateway(findProductById.price, findUserById);
